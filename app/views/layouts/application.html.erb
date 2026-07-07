@@ -39,6 +39,7 @@
         <% if user_signed_in? %>
           <div class="flex items-center gap-4 text-sm">
             <span class="text-ink-300"><%= current_user.email %></span>
+            <%= link_to "Editar conta", edit_user_registration_path, class: "text-ink-300 hover:text-ink-100 hover:underline" %>
             <%= button_to "Sair", destroy_user_session_path, method: :delete,
                   class: "btn-ghost", form: { style: "display:inline" } %>
           </div>

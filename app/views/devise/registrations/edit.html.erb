@@ -1,42 +1,39 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+<div class="mx-auto mt-16 max-w-sm">
+  <div class="mb-8 text-center">
+    <span class="mx-auto mb-3 inline-block rounded-sm bg-signal-amber px-2 py-1 font-mono text-xs font-medium text-surface-950">03</span>
+    <h1 class="font-display text-2xl font-semibold text-ink-100">Editar conta</h1>
+    <p class="mt-1 text-sm text-ink-300">Atualize seu login ou sua senha.</p>
   </div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-5" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div>
+      <%= f.label :email, "Login", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :password, "Nova senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <p class="mb-1.5 font-mono text-xs text-ink-500">
+        deixe em branco para manter a senha atual<%= " (mínimo de #{@minimum_password_length} caracteres)" if @minimum_password_length %>
+      </p>
+      <%= f.password_field :password, autocomplete: "new-password", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Confirmar nova senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :current_password, "Senha atual", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <p class="mb-1.5 font-mono text-xs text-ink-500">necessária para confirmar qualquer alteração</p>
+      <%= f.password_field :current_password, autocomplete: "current-password", class: "field-input" %>
+    </div>
+
+    <%= f.submit "Salvar alterações", class: "btn-primary w-full cursor-pointer" %>
   <% end %>
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+  <%= link_to "← Voltar", root_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>
+</div>
