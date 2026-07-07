@@ -1,12 +1,10 @@
-<% content_for :title, "Editing material" %>
-
-<h1>Editing material</h1>
+<% content_for :title, "Editar material" %>
+<p class="font-mono text-xs uppercase tracking-widest text-ink-500">Estoque</p>
+<h1 class="mb-8 font-display text-2xl font-semibold text-ink-100">Editar material</h1>
 
 <%= render "form", material: @material %>
 
-<br>
-
 <div>
-  <%= link_to "Show this material", @material %> |
-  <%= link_to "Back to materials", materials_path %>
+    <%= link_to "← Voltar", materials_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %> |
+    <%= link_to "Ver Movimentação", @material, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>
 </div>

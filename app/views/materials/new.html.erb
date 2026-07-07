@@ -1,11 +1,8 @@
-<% content_for :title, "New material" %>
+<% content_for :title, "Novo material" %>
 
-<h1>New material</h1>
+<p class="font-mono text-xs uppercase tracking-widest text-ink-500">Estoque</p>
+<h1 class="mb-8 font-display text-2xl font-semibold text-ink-100">Novo material</h1>
 
 <%= render "form", material: @material %>
 
-<br>
-
-<div>
-  <%= link_to "Back to materials", materials_path %>
-</div>
+<%= link_to "← Voltar", materials_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>

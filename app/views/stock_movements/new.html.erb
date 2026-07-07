@@ -1,9 +1,14 @@
-<h1><%= @stock_movement.movement_type == "saida" ? "Retirar material" : "Dar entrada em material" %></h1>
+<% is_saida = @stock_movement.movement_type == "saida" %>
 
-<%= form_with model: @stock_movement, url: stock_movements_path do |f| %>
+<p class="font-mono text-xs uppercase tracking-widest text-ink-500">Movimentação</p>
+<h1 class="mb-8 font-display text-2xl font-semibold text-ink-100">
+  <%= is_saida ? "Retirar material" : "Dar entrada em material" %>
+</h1>
+
+<%= form_with model: @stock_movement, url: stock_movements_path, class: "max-w-md space-y-5" do |form| %>
   <% if @stock_movement.errors.any? %>
-    <div class="errors">
-      <ul>
+    <div class="rounded-sm border border-signal-red/30 bg-signal-red/10 px-4 py-3 text-sm text-signal-red">
+      <ul class="list-inside list-disc space-y-1">
         <% @stock_movement.errors.full_messages.each do |msg| %>
           <li><%= msg %></li>
         <% end %>
@@ -12,21 +17,21 @@
   <% end %>
 
   <div>
-    <%= f.label :material_id, "Material" %>
-    <%= f.collection_select :material_id, @materials, :id, :name, prompt: true %>
+    <%= form.label :material_id, "Material", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= form.collection_select :material_id, @materials, :id, :name, { prompt: true }, class: "field-input" %>
   </div>
 
   <div>
-    <%= f.label :movement_type, "Tipo" %>
-    <%= f.select :movement_type, [["Entrada", "inbound"], ["Retirada", "outbound"]] %>
+    <%= form.label :movement_type, "Tipo", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= form.select :movement_type, [["Entrada", "entrada"], ["Retirada", "saida"]], {}, class: "field-input" %>
   </div>
 
   <div>
-    <%= f.label :quantity, "Quantidade" %>
-    <%= f.number_field :quantity, min: 1, required: true %>
+    <%= form.label :quantity, "Quantidade", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= form.number_field :quantity, min: 1, required: true, class: "field-input font-mono" %>
   </div>
 
-  <%= f.submit "Registrar" %>
+  <%= form.submit "Registrar", class: "btn-primary cursor-pointer" %>
 <% end %>
 
-<%= link_to "Voltar", materials_path %>
+<%= link_to "← Voltar", materials_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>

@@ -1,12 +1,23 @@
-<tr>
-  <td><%= material.name %></td>
-  <td><%= material.quantity %></td>
-  <td><%= link_to "Ver movimentações", material_path(material) %></td>
-  <td>
-    <%= link_to "Entrada", new_stock_movement_path(material_id: material.id, movement_type: "inbound") %>
-    <%= link_to "Retirada", new_stock_movement_path(material_id: material.id, movement_type: "outbound") %>
-    <%= link_to "Editar", edit_material_path(material) %>
-    <%= button_to "Apagar", material_path(material), method: :delete,
-          data: { turbo_confirm: "Tem certeza?" }, form: { style: "display:inline" } %>
+<% qty = material.quantity %>
+<tr class="bg-surface-950 hover:bg-surface-900/60">
+  <td class="px-4 py-3 font-medium text-ink-100"><%= material.name %></td>
+  <td class="px-4 py-3">
+    <span class="font-mono text-ink-100"><%= qty %></span>
+    <% if qty.zero? %>
+      <span class="stock-tag stock-tag--empty ml-2">Esgotado</span>
+    <% end %>
+  </td>
+  <td class="px-4 py-3">
+    <%= link_to "Ver movimentações", material_path(material), class: "text-signal-amber hover:underline" %>
+  </td>
+  <td class="px-4 py-3">
+    <div class="flex justify-end gap-2">
+      <%= link_to "Entrada", new_stock_movement_path(material_id: material.id, movement_type: "inbound"), class: "btn-ghost !border-signal-green/30 !text-signal-green hover:!bg-signal-green/10" %>
+      <%= link_to "Retirada", new_stock_movement_path(material_id: material.id, movement_type: "outbound"), class: "btn-ghost !border-signal-amber/30 !text-signal-amber hover:!bg-signal-amber/10" %>
+      <%= link_to "Editar", edit_material_path(material), class: "btn-ghost" %>
+      <%= button_to "Apagar", material_path(material), method: :delete,
+            data: { turbo_confirm: "Tem certeza?" },
+            class: "btn-danger", form: { style: "display:inline" } %>
+    </div>
   </td>
 </tr>

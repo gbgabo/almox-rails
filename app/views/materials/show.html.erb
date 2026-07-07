@@ -1,31 +1,57 @@
-<h1>Movimentações de <%= @material.name %></h1>
+<p class="font-mono text-xs uppercase tracking-widest text-ink-500">Log de movimentação</p>
+<div class="flex items-baseline space-x-2">
+    <h1 class="font-display text-2xl font-semibold text-ink-100"><%= @material.name %></h1>
+    <%= link_to "Editar", edit_material_path(@material), class: "btn-ghost" %>
+</div>
+<p class="mt-2 text-sm text-ink-300">
+  Saldo atual: <span class="font-mono text-base text-ink-100"><%= @material.quantity %></span>
+</p>
 
-<p>Saldo atual: <strong><%= @material.quantity %></strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Data</th>
-      <th>Usuário</th>
-      <th>Tipo</th>
-      <th>Quantidade</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @movements.each do |movement| %>
+<div class="mt-6 overflow-hidden rounded-sm border border-surface-700">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-surface-900 text-xs uppercase tracking-wide text-ink-500">
       <tr>
-        <td><%= movement.created_at.strftime("%d/%m/%Y %H:%M") %></td>
-        <td><%= movement.user.email %></td>
-        <td><%= movement.inbound? ? "Entrada" : "Retirada" %></td>
-        <td><%= movement.quantity %></td>
+        <th class="px-4 py-3 font-medium">Data</th>
+        <th class="px-4 py-3 font-medium">Usuário</th>
+        <th class="px-4 py-3 font-medium">Tipo</th>
+        <th class="px-4 py-3 font-medium text-right">Quantidade</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody class="divide-y divide-surface-700">
+      <% if @movements.any? %>
+        <% @movements.each do |movement| %>
+          <tr class="bg-surface-950">
+            <td class="px-4 py-3 font-mono text-ink-300"><%= movement.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+            <td class="px-4 py-3 text-ink-100"><%= movement.user.email %></td>
+            <td class="px-4 py-3">
+              <% if movement.inbound? %>
+                <span class="stock-tag stock-tag--ok">Entrada</span>
+              <% else %>
+                <span class="stock-tag stock-tag--low">Retirada</span>
+              <% end %>
+            </td>
+            <td class="px-4 py-3 text-right font-mono text-ink-100">
+              <%= movement.inbound? ? "+" : "-" %><%= movement.quantity %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4" class="px-4 py-10 text-center text-ink-500">Nenhuma movimentação registrada ainda.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
 
-<%== @pagy.series_nav %>
-<%== @pagy.series_nav_js(:bootstrap) %>
-<%== @pagy.input_nav_js(:bulma) %>
-<%== @pagy.info_tag %>
+<div class="flex flex-col gap-3 border-t border-surface-700 pt-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="text-sm text-ink-300">
+    <%== @pagy.info_tag %>
+  </div>
 
-<%= link_to "Voltar para a lista de materiais", materials_path %>
+  <nav aria-label="Pagination">
+    <%== @pagy.series_nav %>
+  </nav>
+</div>
+
+<%= link_to "← Voltar para a lista de materiais", materials_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>

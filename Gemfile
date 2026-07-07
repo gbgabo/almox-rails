@@ -70,3 +70,5 @@ gem "devise", "~> 5.0"
 gem "solargraph", "~> 0.60.1"
 
 gem "pagy", "~> 43.5"
+
+gem "tailwindcss-rails", "~> 4.6"

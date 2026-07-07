@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+    /* Colors */
+    --color-surface-950: #101216;
+    --color-surface-900: #181b21;
+    --color-surface-800: #20242c;
+    --color-surface-700: #2b303a;
+
+    --color-ink-100: #e7e9ee;
+    --color-ink-300: #aeb3bf;
+    --color-ink-500: #767c8a;
+
+    --color-signal-amber: #f5b700;
+    --color-signal-green: #34d399;
+    --color-signal-red: #f2554b;
+
+    /* Fonts */
+    --font-display: "Space Grotesk", sans-serif;
+    --font-sans: "Inter", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-surface-950);
+        color: var(--color-ink-100);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer components {
+    /* Etiqueta de nível de estoque -- o elemento de assinatura da tela de
+     materiais: cada linha carrega uma "etiqueta de prateleira" que muda de
+     cor conforme o saldo, do mesmo jeito que um galpão físico sinaliza
+     itens em falta. */
+
+    .stock-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.125rem 0.5rem;
+        border: 1px solid;
+        border-radius: 0.125rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .stock-tag--ok {
+        color: var(--color-signal-green);
+        border-color: color-mix(
+            in srgb,
+            var(--color-signal-green) 30%,
+            transparent
+        );
+        background-color: color-mix(
+            in srgb,
+            var(--color-signal-green) 10%,
+            transparent
+        );
+    }
+
+    .stock-tag--low {
+        color: var(--color-signal-amber);
+        border-color: color-mix(
+            in srgb,
+            var(--color-signal-amber) 30%,
+            transparent
+        );
+        background-color: color-mix(
+            in srgb,
+            var(--color-signal-amber) 10%,
+            transparent
+        );
+    }
+
+    .stock-tag--empty {
+        color: var(--color-signal-red);
+        border-color: color-mix(
+            in srgb,
+            var(--color-signal-red) 30%,
+            transparent
+        );
+        background-color: color-mix(
+            in srgb,
+            var(--color-signal-red) 10%,
+            transparent
+        );
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid transparent;
+        border-radius: 0.125rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .btn-primary {
+        background-color: var(--color-signal-amber);
+        color: var(--color-surface-950);
+    }
+
+    .btn-primary:hover {
+        background-color: color-mix(
+            in srgb,
+            var(--color-signal-amber) 90%,
+            black
+        );
+    }
+
+    .btn-ghost {
+        border-color: var(--color-surface-700);
+        background: transparent;
+        color: var(--color-ink-100);
+    }
+
+    .btn-ghost:hover {
+        background-color: var(--color-surface-800);
+    }
+
+    .btn-danger {
+        color: var(--color-signal-red);
+        border-color: color-mix(
+            in srgb,
+            var(--color-signal-red) 40%,
+            transparent
+        );
+        background: transparent;
+    }
+
+    .btn-danger:hover {
+        background-color: color-mix(
+            in srgb,
+            var(--color-signal-red) 10%,
+            transparent
+        );
+    }
+
+    .field-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--color-surface-700);
+        border-radius: 0.125rem;
+        background-color: var(--color-surface-800);
+        color: var(--color-ink-100);
+        outline: none;
+        transition:
+            border-color 150ms ease,
+            box-shadow 150ms ease;
+    }
+
+    .field-input::placeholder {
+        color: var(--color-ink-500);
+    }
+
+    .field-input:focus {
+        border-color: var(--color-signal-amber);
+        box-shadow: 0 0 0 1px var(--color-signal-amber);
+    }
+
+    .pagy {
+        /* PagyWand Generated Variables */
+        /* Copy from the PagyWand "CSS Override" field, and paste in YOUR own CSS to override the style */
+        --B: 1;
+        --H: 0;
+        --S: 0;
+        --L: 50;
+        --A: 1;
+        --spacing: 0.125rem;
+        --padding: 0.75rem;
+        --rounding: 1.75rem;
+        --border-width: 0rem;
+        --font-size: 0.875rem;
+        --font-weight: 600;
+        --line-height: 1.75;
+
+        /* Calculated Color Variables */
+        --text: hsl(
+            var(--H) var(--S) calc(var(--L) - (25 * var(--B))) / var(--A)
+        );
+        --text-hover: hsl(
+            var(--H) var(--S) calc(var(--L) - (30 * var(--B))) / var(--A)
+        );
+        --text-current: hsl(
+            var(--H) var(--S) calc(100 * (var(--B) + 1)) / var(--A)
+        );
+        --background: hsl(
+            var(--H) var(--S) calc(var(--L) + (30 * var(--B))) / var(--A)
+        );
+        --background-hover: hsl(
+            var(--H) var(--S) calc(var(--L) + (20 * var(--B))) / var(--A)
+        );
+        --background-current: hsl(var(--H) var(--S) var(--L) / var(--A));
+        --background-input: hsl(
+            var(--H) var(--S) calc(var(--L) + (45 * var(--B))) / var(--A)
+        );
+
+        /* Base Properties */
+        @apply flex gap-x-[var(--spacing)] font-[var(--font-weight)]
+        text-[length:var(--font-size)] text-[var(--text)]
+        leading-[var(--line-height)];
+
+        /* Element Rules */
+
+        a:not([role="separator"]) {
+            /* all but gaps */
+            @apply block rounded-[var(--rounding)] px-[var(--padding)] py-[calc(var(--padding)/3)] bg-[var(--background)]
+            border-solid  border-[var(--background-current)] border-[length:var(--border-width)];
+        }
+
+        a[href]:hover {
+            /* all links on hover */
+            @apply bg-[var(--background-hover)] text-[var(--text-hover)];
+        }
+
+        a:not([href]) {
+            /* all but links */
+            @apply cursor-default;
+        }
+
+        a[role="link"]:not([aria-current]) {
+            /* disabled links */
+            @apply opacity-[.6];
+        }
+
+        a[aria-current] {
+            /* current page */
+            @apply bg-[var(--background-current)] text-[var(--text-current)];
+        }
+
+        label {
+            @apply inline-block whitespace-nowrap rounded-[var(--rounding)] px-[var(--padding)]
+            py-[calc(var(--padding)/3-var(--border-width))]
+            bg-[var(--background)] border-solid border-[length:var(--border-width)] border-[var(--background-current)];
+
+            input {
+                @apply text-[var(--text)] text-[length:var(--font-size)] leading-[var(--line-height)] rounded-[calc(var(--rounding)/2)]
+                font-[var(--font-weight)] bg-[var(--background-input)] border-[length:var(--border-width)] border-[var(--background-current)];
+            }
+        }
+    }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
     <title><%= content_for(:title) || "Almox Rails" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +8,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <%= yield :head %>
 
@@ -19,11 +23,37 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-screen bg-surface-950 text-ink-100">
+    <header class="border-b border-surface-700 bg-surface-900">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <%= link_to root_path, class: "flex items-center gap-2" do %>
+          <span class="rounded-sm bg-signal-amber px-1.5 py-0.5 font-mono text-xs font-medium text-surface-950">01</span>
+          <span class="font-display text-lg font-semibold tracking-tight">Almox Rails</span>
+        <% end %>
+
+        <% if user_signed_in? %>
+          <div class="flex items-center gap-4 text-sm">
+            <span class="text-ink-300"><%= current_user.email %></span>
+            <%= button_to "Sair", destroy_user_session_path, method: :delete,
+                  class: "btn-ghost", form: { style: "display:inline" } %>
+          </div>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+      <% flash.each do |type, message| %>
+        <div class="mb-6 rounded-sm border px-4 py-3 text-sm <%= type.to_s == "alert" ? "border-signal-red/30 bg-signal-red/10 text-signal-red" : "border-signal-green/30 bg-signal-green/10 text-signal-green" %>">
+          <%= message %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
