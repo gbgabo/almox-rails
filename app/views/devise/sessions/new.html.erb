@@ -1,0 +1,32 @@
+<div class="mx-auto mt-16 max-w-sm">
+  <div class="mb-8 text-center">
+    <span class="mx-auto mb-3 inline-block rounded-sm bg-signal-amber px-2 py-1 font-mono text-xs font-medium text-surface-950">01</span>
+    <h1 class="font-display text-2xl font-semibold text-ink-100">Acessar o almoxarifado</h1>
+    <p class="mt-1 text-sm text-ink-300">Entre com seu login e senha.</p>
+  </div>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+    <div>
+      <%= f.label :email, "Login", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :password, "Senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "field-input" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <label class="flex items-center gap-2 text-sm text-ink-300">
+        <%= f.check_box :remember_me, class: "rounded-sm border-surface-700 bg-surface-800 text-signal-amber focus:ring-signal-amber" %>
+        Lembrar de mim
+      </label>
+    <% end %>
+
+    <%= f.submit "Entrar", class: "btn-primary w-full cursor-pointer" %>
+  <% end %>
+
+  <div class="mt-6 text-center text-sm text-ink-500">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="mx-auto mt-16 max-w-sm">
+  <div class="mb-8 text-center">
+    <span class="mx-auto mb-3 inline-block rounded-sm bg-signal-amber px-2 py-1 font-mono text-xs font-medium text-surface-950">02</span>
+    <h1 class="font-display text-2xl font-semibold text-ink-100">Criar conta</h1>
+    <p class="mt-1 text-sm text-ink-300">Cadastre seu login e senha de acesso.</p>
+  </div>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div>
+      <%= f.label :email, "Login", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :password, "Senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <% if @minimum_password_length %>
+        <p class="mb-1.5 font-mono text-xs text-ink-500"><%= @minimum_password_length %> caracteres no mínimo</p>
+      <% end %>
+      <%= f.password_field :password, autocomplete: "new-password", class: "field-input" %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Confirmar senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field-input" %>
+    </div>
+
+    <%= f.submit "Cadastrar", class: "btn-primary w-full cursor-pointer" %>
+  <% end %>
+
+  <div class="mt-6 text-center text-sm text-ink-500">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>
