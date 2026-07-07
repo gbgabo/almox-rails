@@ -3,11 +3,14 @@ class MaterialsController < ApplicationController
 
   # GET /materials or /materials.json
   def index
-    @materials = Material.all
+    materiais = Material.search_by_name(params[:q]).alphabetical
+    @pagy, @materials = pagy(materiais, limit: 10)
   end
 
   # GET /materials/1 or /materials/1.json
   def show
+    movimentos = @material.stock_movements.includes(:user).order(created_at: :desc)
+    @pagy, @movements = pagy(movimentos, items: 10)
   end
 
   # GET /materials/new

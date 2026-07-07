@@ -10,12 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_07_004801) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_07_032701) do
   create_table "materials", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_materials_on_name", unique: true
+  end
+
+  create_table "stock_movements", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "material_id", null: false
+    t.string "movement_type"
+    t.integer "quantity"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["created_at"], name: "index_stock_movements_on_created_at"
+    t.index ["material_id"], name: "index_stock_movements_on_material_id"
+    t.index ["movement_type"], name: "index_stock_movements_on_movement_type"
+    t.index ["user_id"], name: "index_stock_movements_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -29,4 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_07_004801) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "stock_movements", "materials"
+  add_foreign_key "stock_movements", "users"
 end

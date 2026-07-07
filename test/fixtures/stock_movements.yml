@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  movement_type: MyString
+  quantity: 1
+  material: one
+  user: one
+
+two:
+  movement_type: MyString
+  quantity: 1
+  material: two
+  user: two

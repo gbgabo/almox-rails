@@ -1,10 +1,31 @@
-<p style="color: green"><%= notice %></p>
+<h1>Movimentações de <%= @material.name %></h1>
 
-<%= render @material %>
+<p>Saldo atual: <strong><%= @material.quantity %></strong></p>
 
-<div>
-  <%= link_to "Edit this material", edit_material_path(@material) %> |
-  <%= link_to "Back to materials", materials_path %>
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Usuário</th>
+      <th>Tipo</th>
+      <th>Quantidade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @movements.each do |movement| %>
+      <tr>
+        <td><%= movement.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+        <td><%= movement.user.email %></td>
+        <td><%= movement.inbound? ? "Entrada" : "Retirada" %></td>
+        <td><%= movement.quantity %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 
-  <%= button_to "Destroy this material", @material, method: :delete %>
-</div>
+<%== @pagy.series_nav %>
+<%== @pagy.series_nav_js(:bootstrap) %>
+<%== @pagy.input_nav_js(:bulma) %>
+<%== @pagy.info_tag %>
+
+<%= link_to "Voltar para a lista de materiais", materials_path %>

@@ -1,7 +1,12 @@
-<div id="<%= dom_id material %>">
-  <div>
-    <strong>Name:</strong>
-    <%= material.name %>
-  </div>
-
-</div>
+<tr>
+  <td><%= material.name %></td>
+  <td><%= material.quantity %></td>
+  <td><%= link_to "Ver movimentações", material_path(material) %></td>
+  <td>
+    <%= link_to "Entrada", new_stock_movement_path(material_id: material.id, movement_type: "inbound") %>
+    <%= link_to "Retirada", new_stock_movement_path(material_id: material.id, movement_type: "outbound") %>
+    <%= link_to "Editar", edit_material_path(material) %>
+    <%= button_to "Apagar", material_path(material), method: :delete,
+          data: { turbo_confirm: "Tem certeza?" }, form: { style: "display:inline" } %>
+  </td>
+</tr>

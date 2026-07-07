@@ -1,16 +1,30 @@
-<p style="color: green"><%= notice %></p>
+<h1>Materiais</h1>
 
-<% content_for :title, "Materials" %>
+<%= link_to "Novo material", new_material_path %>
 
-<h1>Materials</h1>
+<%= form_with url: materials_path, method: :get, style: "margin:16px 0;" do %>
+  <%= text_field_tag :q, params[:q], placeholder: "Filtrar por nome" %>
+  <%= submit_tag "Buscar" %>
+  <%= link_to "Limpar", materials_path if params[:q].present? %>
+<% end %>
 
-<div id="materials">
-  <% @materials.each do |material| %>
-    <%= render material %>
-    <p>
-      <%= link_to "Show this material", material %>
-    </p>
-  <% end %>
-</div>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Quantidade</th>
+      <th>Log</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @materials.each do |material| %>
+      <%= render material %>
+    <% end %>
+  </tbody>
+</table>
 
-<%= link_to "New material", new_material_path %>
+<%== @pagy.series_nav %>
+<%== @pagy.series_nav_js(:bootstrap) %>
+<%== @pagy.input_nav_js(:bulma) %>
+<%== @pagy.info_tag %>

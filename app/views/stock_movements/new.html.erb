@@ -1,0 +1,32 @@
+<h1><%= @stock_movement.movement_type == "saida" ? "Retirar material" : "Dar entrada em material" %></h1>
+
+<%= form_with model: @stock_movement, url: stock_movements_path do |f| %>
+  <% if @stock_movement.errors.any? %>
+    <div class="errors">
+      <ul>
+        <% @stock_movement.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :material_id, "Material" %>
+    <%= f.collection_select :material_id, @materials, :id, :name, prompt: true %>
+  </div>
+
+  <div>
+    <%= f.label :movement_type, "Tipo" %>
+    <%= f.select :movement_type, [["Entrada", "inbound"], ["Retirada", "outbound"]] %>
+  </div>
+
+  <div>
+    <%= f.label :quantity, "Quantidade" %>
+    <%= f.number_field :quantity, min: 1, required: true %>
+  </div>
+
+  <%= f.submit "Registrar" %>
+<% end %>
+
+<%= link_to "Voltar", materials_path %>
