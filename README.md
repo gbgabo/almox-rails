@@ -23,5 +23,5 @@ Access http://localhost:3000 and login with the admin user created through the s
 
 ```
 email: admin@almox.com
-senha: senha123
+password: senha123
 ```
