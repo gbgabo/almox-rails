@@ -72,3 +72,5 @@ gem "solargraph", "~> 0.60.1"
 gem "pagy", "~> 43.5"
 
 gem "tailwindcss-rails", "~> 4.6"
+
+gem "rails_icons", "~> 1.9"
