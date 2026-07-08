@@ -1,7 +1,7 @@
 <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Log de movimentação</p>
 <div class="flex items-baseline space-x-2">
     <h1 class="font-display text-2xl font-semibold text-ink-100"><%= @material.name %></h1>
-    <%= link_to "Editar", edit_material_path(@material), class: "btn-ghost" %>
+    <%= link_to "Editar", edit_material_path(@material), class: "btn btn-ghost" %>
 </div>
 <p class="mt-2 text-sm text-ink-300">
   Saldo atual: <span class="font-mono text-base text-ink-100"><%= @material.quantity %></span>
