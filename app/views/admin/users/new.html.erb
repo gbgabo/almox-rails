@@ -1,0 +1,38 @@
+<p class="font-mono text-xs uppercase tracking-widest text-ink-500">Administração</p>
+<h1 class="mb-8 font-display text-2xl font-semibold text-ink-100">Novo usuário</h1>
+
+<%= form_with model: @user, url: admin_users_path, class: "max-w-md space-y-5" do |f| %>
+  <% if @user.errors.any? %>
+    <div class="rounded-sm border border-signal-red/30 bg-signal-red/10 px-4 py-3 text-sm text-signal-red">
+      <ul class="list-inside list-disc space-y-1">
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :email, "Login", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field-input" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "Senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= f.password_field :password, autocomplete: "new-password", class: "field-input" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, "Confirmar senha", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field-input" %>
+  </div>
+
+  <div>
+    <%= f.label :role, "Papel", class: "mb-1.5 block text-sm font-medium text-ink-300" %>
+    <%= f.select :role, [["Membro", "member"], ["Administrador", "admin"]], {}, class: "field-input" %>
+  </div>
+
+  <%= f.submit "Criar usuário", class: "btn-primary cursor-pointer" %>
+<% end %>
+
+<%= link_to "← Voltar", admin_users_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>

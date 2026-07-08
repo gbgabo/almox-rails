@@ -1,0 +1,36 @@
+<div class="mb-8 flex items-end justify-between">
+  <div>
+    <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Administração</p>
+    <h1 class="font-display text-2xl font-semibold text-ink-100">Usuários</h1>
+  </div>
+  <%= link_to "Novo usuário", new_admin_user_path, class: "btn-primary" %>
+</div>
+
+<div class="overflow-hidden rounded-sm border border-surface-700">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-surface-900 text-xs uppercase tracking-wide text-ink-500">
+      <tr>
+        <th class="px-4 py-3 font-medium">Login</th>
+        <th class="px-4 py-3 font-medium">Papel</th>
+        <th class="px-4 py-3 font-medium">Criado em</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-surface-700">
+      <% @users.each do |user| %>
+        <tr class="bg-surface-950">
+          <td class="px-4 py-3 text-ink-100"><%= user.email %></td>
+          <td class="px-4 py-3">
+            <% if user.admin? %>
+              <span class="stock-tag stock-tag--low">Admin</span>
+            <% else %>
+              <span class="stock-tag stock-tag--ok">Membro</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3 font-mono text-ink-300"><%= user.created_at.strftime("%d/%m/%Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "← Voltar", materials_path, class: "mt-6 inline-block text-sm text-ink-300 hover:text-ink-100" %>

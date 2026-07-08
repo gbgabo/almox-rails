@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
+
+  namespace :admin do
+    resources :users, only: [:index, :new, :create]
+  end
+
   resources :materials
 
   resources :stock_movements, only: [:new, :create]

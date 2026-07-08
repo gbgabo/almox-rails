@@ -6,6 +6,8 @@ class User < ApplicationRecord
 
   has_many :stock_movements, dependent: :restrict_with_error
 
+  enum :role, { member: "member", admin: "admin" }, default: "member"
+
   before_destroy :block_destroy
 
   private

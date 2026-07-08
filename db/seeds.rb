@@ -10,6 +10,7 @@
 
 User.find_or_create_by!(email: "admin@almox.com") do |user|
   user.password = "senha123"
+  user.role = "admin"
 end
 
 puts "Usuário admin@almox.com / senha123 criado (ou já existente)."
