@@ -58,6 +58,14 @@ class MaterialsController < ApplicationController
       format.html { redirect_to materials_path, notice: "Material was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
+    rescue ActiveRecord::RecordNotDestroyed
+      respond_to do |format|
+        format.html { redirect_to materials_path, alert: @material.errors.full_messages.to_sentence, status: :unprocessable_entity }
+        format.json do
+          render json: { errors: @material.errors.full_messages },
+                 status: :unprocessable_entity
+        end
+      end
   end
 
   private
