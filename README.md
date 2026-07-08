@@ -1,24 +1,27 @@
-# README
+# Almox Rails
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 - Tailwind - Devise - Pagy
 
-Things you may want to cover:
+## Running
 
-* Ruby version
+The project requires Ruby 3.3+ installed locally
 
-* System dependencies
+```bash
+bundle install
+bin/rails db:prepare   # create database, runs migrations and seeds
+bin/dev                # runs Rails server + tailwind watcher together
+```
 
-* Configuration
+If you prefer to just run `rails server` without watch, generate the CSS once before with:
 
-* Database creation
+```bash
+bin/rails tailwindcss:build
+bin/rails server
+```
 
-* Database initialization
+Access http://localhost:3000 and login with the admin user created through the seed:
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+email: admin@almox.com
+senha: senha123
+```
