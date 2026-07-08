@@ -3,7 +3,10 @@
     <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Administração</p>
     <h1 class="font-display text-2xl font-semibold text-ink-100">Usuários</h1>
   </div>
-  <%= link_to "Novo usuário", new_admin_user_path, class: "btn btn-primary" %>
+  <%= link_to new_admin_user_path, class: "btn btn-primary" do %>
+      <%= icon "plus", class: "size-4 mr-2" %>
+      <span>Usuário</span>
+  <% end %>
 </div>
 
 <div class="overflow-hidden rounded-sm border border-surface-700">

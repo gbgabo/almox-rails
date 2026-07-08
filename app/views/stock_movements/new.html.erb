@@ -1,8 +1,8 @@
-<% is_saida = @stock_movement.movement_type == "saida" %>
+<% is_saida = @stock_movement.movement_type == "outbound" %>
 
 <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Movimentação</p>
 <h1 class="mb-8 font-display text-2xl font-semibold text-ink-100">
-  <%= is_saida ? "Retirar material" : "Dar entrada em material" %>
+    Movimentar material
 </h1>
 
 <%= form_with model: @stock_movement, url: stock_movements_path, class: "max-w-md space-y-5" do |form| %>

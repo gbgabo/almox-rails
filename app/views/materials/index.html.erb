@@ -3,12 +3,18 @@
     <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Estoque</p>
     <h1 class="font-display text-2xl font-semibold text-ink-100">Materiais</h1>
   </div>
-  <%= link_to "Novo material", new_material_path, class: "btn btn-primary" %>
+  <%= link_to new_material_path, class: "btn btn-primary" do %>
+      <%= icon "plus", class: "size-4 mr-2" %>
+      <span>Material</span>
+  <% end %>
 </div>
 
 <%= form_with url: materials_path, method: :get, class: "mb-6 flex gap-2" do %>
   <%= text_field_tag :q, params[:q], placeholder: "Filtrar por nome...", class: "field-input max-w-xs" %>
-  <%= submit_tag "Buscar", class: "btn btn-ghost cursor-pointer" %>
+  <%= button_tag type: "submit", class: "btn btn-ghost cursor-pointer" do %>
+      <%= icon "search", class: "size-4 mr-2" %>
+      <span>Buscar</span>
+  <% end %>
   <% if params[:q].present? %>
     <%= link_to "Limpar", materials_path, class: "btn btn-ghost" %>
   <% end %>

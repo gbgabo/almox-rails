@@ -1,8 +1,10 @@
 <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Log de movimentação</p>
 <div class="flex items-baseline justify-between space-x-2">
-    <div class="flex items-baseline space-x-2">
+    <div class="flex items-baseline space-x-1">
         <h1 class="font-display text-2xl font-semibold text-ink-100"><%= @material.name %></h1>
-        <%= link_to "Editar", edit_material_path(@material), class: "btn btn-ghost" %>
+        <%= link_to edit_material_path(@material), class: "btn" do %>
+            <%= icon "square-pen", class: "size-4" %>
+        <% end %>
     </div>
     <div class="flex items-baseline space-x-2">
         <%= link_to "Entrada", new_stock_movement_path(material_id: @material.id, movement_type: "inbound"), class: "btn btn-ghost !border-signal-green/30 !text-signal-green hover:!bg-signal-green/10" %>
