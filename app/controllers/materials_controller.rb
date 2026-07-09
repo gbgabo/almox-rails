@@ -5,6 +5,16 @@ class MaterialsController < ApplicationController
   def index
     materiais = Material.search_by_name(params[:q]).alphabetical
     @pagy, @materials = pagy(materiais, limit: 10)
+
+    ids = @materials.map(&:id)
+    @balances = StockMovement
+      .where(material_id: ids)
+      .group(:material_id)
+      .sum(Arel.sql("CASE WHEN movement_type = 'inbound' THEN quantity ELSE -quantity END"))
+    @balances.default = 0
+
+    @movement_counts = StockMovement.where(material_id: ids).group(:material_id).count
+    @movement_counts.default = 0
   end
 
   # GET /materials/1 or /materials/1.json

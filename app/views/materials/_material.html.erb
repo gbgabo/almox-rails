@@ -1,4 +1,4 @@
-<% qty = material.quantity %>
+<% qty = balances[material.id] %>
 <tr class="bg-surface-950 hover:bg-surface-900/60">
   <td class="px-4 py-3 font-medium text-ink-100"><%= material.name %></td>
   <td class="px-4 py-3">
@@ -8,7 +8,7 @@
     <% end %>
   </td>
   <td class="px-4 py-3">
-    <%= link_to "Ver movimentações (#{material.stock_movements.count})", material_path(material), class: "text-signal-amber hover:underline" %>
+    <%= link_to "Ver movimentações (#{movement_counts[material.id]})", material_path(material), class: "text-signal-amber hover:underline" %>
   </td>
   <td class="px-4 py-3">
     <div class="flex justify-end gap-2">

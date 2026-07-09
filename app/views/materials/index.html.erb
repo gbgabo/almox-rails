@@ -32,9 +32,8 @@
     </thead>
     <tbody class="divide-y divide-surface-700">
       <% if @materials.any? %>
-        <% @materials.each do |material| %>
-          <%= render material %>
-        <% end %>
+          <%= render partial: "material", collection: @materials,
+                    locals: { balances: @balances, movement_counts: @movement_counts } %>
       <% else %>
         <tr>
           <td colspan="4" class="px-4 py-10 text-center text-ink-500">
