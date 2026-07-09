@@ -4,6 +4,7 @@ class StockMovement < ApplicationRecord
 
   enum :movement_type, { inbound: "inbound", outbound: "outbound" }
 
+  validates :quantity, numericality: { only_integer: true, greater_than: 0 }
   validate :enough_quantity, if: :outbound?
   validate :during_business_hours, if: :outbound?
 

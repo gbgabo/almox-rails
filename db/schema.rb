@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_08_041525) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_08_235529) do
   create_table "materials", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -21,14 +21,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_041525) do
   create_table "stock_movements", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "material_id", null: false
-    t.string "movement_type"
-    t.integer "quantity"
+    t.string "movement_type", null: false
+    t.integer "quantity", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["created_at"], name: "index_stock_movements_on_created_at"
+    t.index ["material_id", "movement_type", "quantity"], name: "idx_movements_balance"
     t.index ["material_id"], name: "index_stock_movements_on_material_id"
     t.index ["movement_type"], name: "index_stock_movements_on_movement_type"
     t.index ["user_id"], name: "index_stock_movements_on_user_id"
+    t.check_constraint "movement_type IN ('inbound','outbound')", name: "movement_type_valid"
+    t.check_constraint "quantity > 0", name: "quantity_positive"
   end
 
   create_table "users", force: :cascade do |t|
