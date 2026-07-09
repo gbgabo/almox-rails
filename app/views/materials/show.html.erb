@@ -1,7 +1,10 @@
 <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Log de movimentação</p>
 <div class="flex items-baseline justify-between space-x-2">
     <div class="flex items-baseline space-x-1">
-        <h1 class="font-display text-2xl font-semibold text-ink-100"><%= @material.name %></h1>
+        <div class="flex items-baseline justify-between space-x-2 ">
+            <div class="my-auto"><%= icon 'arrow-left-right', class: "size-5" %></div>
+            <h1 class="font-display text-2xl font-semibold text-ink-100"><%= @material.name %></h1>
+        </div>
         <%= link_to edit_material_path(@material), class: "btn" do %>
             <%= icon "square-pen", class: "size-4" %>
         <% end %>

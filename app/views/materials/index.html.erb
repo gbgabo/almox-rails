@@ -1,7 +1,10 @@
 <div class="mb-8 flex items-end justify-between">
   <div>
     <p class="font-mono text-xs uppercase tracking-widest text-ink-500">Estoque</p>
-    <h1 class="font-display text-2xl font-semibold text-ink-100">Materiais</h1>
+    <div class="flex items-baseline justify-between space-x-2 ">
+        <div class="my-auto"><%= icon 'package', class: "size-5" %></div>
+        <h1 class="font-display text-2xl font-semibold text-ink-100">Materiais</h1>
+    </div>
   </div>
   <%= link_to new_material_path, class: "btn btn-primary" do %>
       <%= icon "plus", class: "size-4 mr-2" %>

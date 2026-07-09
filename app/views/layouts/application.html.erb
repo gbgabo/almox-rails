@@ -31,18 +31,24 @@
   <body class="min-h-screen bg-surface-950 text-ink-100">
     <header class="border-b border-surface-700 bg-surface-900">
       <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <%= link_to root_path, class: "flex items-center gap-2" do %>
-          <span class="rounded-sm bg-signal-amber px-1.5 py-0.5 font-mono text-xs font-medium text-surface-950">01</span>
-          <span class="font-display text-lg font-semibold tracking-tight">Almox Rails</span>
-        <% end %>
+        <div class="flex items-center gap-8">
+            <%= link_to root_path, class: "flex items-center gap-2" do %>
+            <span class="mx-auto inline-block rounded-sm bg-signal-amber px-2 py-1 font-mono text-xs font-medium text-surface-950">
+                <%= icon 'warehouse', class: "size-5" %>
+            </span>
+            <span class="font-display text-lg font-semibold tracking-tight">Almox Rails</span>
+            <% end %>
+            <% if user_signed_in? %>
+              <% if current_user.admin? %>
+                  <%= link_to "Usuários", admin_users_path, class: "text-ink-300 hover:text-ink-100 hover:underline text-sm" %>
+              <% end %>
+            <% end %>
+        </div>
 
         <% if user_signed_in? %>
           <div class="flex items-center gap-4 text-sm">
             <span class="text-ink-300"><%= current_user.email %></span>
             <%= link_to "Editar conta", edit_user_registration_path, class: "text-ink-300 hover:text-ink-100 hover:underline" %>
-            <% if current_user.admin? %>
-                <%= link_to "Usuários", admin_users_path, class: "text-ink-300 hover:text-ink-100 hover:underline" %>
-            <% end %>
             <%= button_to "Sair", destroy_user_session_path, method: :delete,
                   class: "btn btn-ghost", form: { style: "display:inline" } %>
           </div>
