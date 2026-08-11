@@ -67,7 +67,7 @@ end
 
 gem "devise", "~> 5.0"
 
-gem "solargraph", "~> 0.60.1"
+gem "solargraph", "~> 0.60.3"
 
 gem "pagy", "~> 43.5"
 
